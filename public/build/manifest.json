@@ -1,0 +1,29 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-d3nHWQmq.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/Archivo-Variable.ttf": {
+    "file": "assets/Archivo-Variable-DuIT1y7V.ttf",
+    "src": "resources/fonts/Archivo-Variable.ttf"
+  },
+  "resources/fonts/InstrumentSerif-Italic.ttf": {
+    "file": "assets/InstrumentSerif-Italic-DvH-EfPC.ttf",
+    "src": "resources/fonts/InstrumentSerif-Italic.ttf"
+  },
+  "resources/fonts/Inter-Variable.ttf": {
+    "file": "assets/Inter-Variable-VF2RPR_K.ttf",
+    "src": "resources/fonts/Inter-Variable.ttf"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DCUytv5s.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
