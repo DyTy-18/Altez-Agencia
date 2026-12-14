@@ -17,9 +17,10 @@ $app = Application::configure(basePath: dirname(__DIR__))
         //
     })->create();
 
-// En Hostinger el .env vive fuera de public_html para que el auto-deploy no lo borre
-$serverEnv = '/home/u772544576/domains/jolly-firebrick-buffalo-33.hostingersite.com';
-if (file_exists($serverEnv.'/.env')) {
+// En Hostinger el .env vive fuera de public_html para que el auto-deploy no lo borre.
+// Sube de public_html/bootstrap a domains/<dominio>, así sirve con cualquier dominio.
+$serverEnv = dirname(__DIR__, 2);
+if (str_contains($serverEnv, '/domains/') && file_exists($serverEnv.'/.env')) {
     $app->useEnvironmentPath($serverEnv);
 }
 
