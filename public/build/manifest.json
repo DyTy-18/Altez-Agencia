@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-d3nHWQmq.css",
+    "file": "assets/app-BQxZK4OS.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -21,7 +21,7 @@
     "src": "resources/fonts/Inter-Variable.ttf"
   },
   "resources/js/app.js": {
-    "file": "assets/app-DCUytv5s.js",
+    "file": "assets/app-DjLwd2pM.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

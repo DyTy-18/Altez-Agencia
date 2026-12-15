@@ -137,8 +137,8 @@ medios.add('(prefers-reduced-motion: no-preference)', () => {
     // ---------- Servicios ----------
     gsap.utils.toArray('[data-area-nombre]').forEach((el) => {
         el.innerHTML = [...el.textContent.trim()].map((l) => `<span class="inline-block">${l}</span>`).join('');
-        gsap.from(el.children, {
-            yPercent: 110, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'power4.out',
+        gsap.fromTo(el.children, { yPercent: 110, opacity: 0 }, {
+            yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.8, ease: 'power4.out',
             scrollTrigger: alEntrar(el, 'top 85%'),
         });
     });
@@ -148,10 +148,11 @@ medios.add('(prefers-reduced-motion: no-preference)', () => {
             scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
         });
     });
-    ScrollTrigger.batch('[data-fila]', {
-        start: 'top 90%',
+    ScrollTrigger.batch('[data-tarjeta]', {
+        start: 'top 92%',
         once: true,
-        onEnter: (filas) => gsap.from(filas, { x: -40, opacity: 0, filter: 'blur(6px)', duration: 0.7, stagger: 0.07, ease: 'power3.out' }),
+        // fromTo y no from: si se dispara dos veces, from tomaría la opacidad 0 como destino y la tarjeta quedaría invisible
+        onEnter: (tarjetas) => gsap.fromTo(tarjetas, { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity' }),
     });
 
     // ---------- Datos, ciudades y planes ----------

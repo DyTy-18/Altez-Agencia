@@ -69,38 +69,39 @@
         </div>
 
         @foreach (config('altez.areas') as $clave => $area)
-            @php $temaArea = config("altez.temas.{$area['tema']}"); @endphp
-            <div class="mt-20 grid gap-10 border-t border-negro/10 pt-12 md:mt-28 md:grid-cols-12 md:gap-6 md:pt-16" id="area-{{ $clave }}" data-enfoque>
+            <div class="mt-20 border-t border-negro/10 pt-12 md:mt-28 md:pt-16" id="area-{{ $clave }}">
 
-                {{-- Columna fija: nombre del área en grande + pieza --}}
-                <div class="min-w-0 md:col-span-4">
-                    <div class="md:sticky md:top-28">
-                        <p class="font-titulo text-[min(11vw,4.75rem)] leading-[.85] md:text-[clamp(3rem,5.6vw,4.75rem)] font-black whitespace-nowrap uppercase [font-stretch:62%]" data-area-nombre>{{ $area['nombre'] }}</p>
-                        <p class="altez-acento mt-2 text-[clamp(1.75rem,2.6vw,2.5rem)] text-cereza">{{ $area['acento'] }}</p>
-                        <p class="mt-5 max-w-xs opacity-80">{{ $area['texto'] }}</p>
-                        <div class="{{ $temaArea['fondo'] }} mt-8 hidden aspect-[4/3] place-items-center overflow-hidden rounded-m md:grid">
-                            <img class="w-1/2 sombra-3d" src="/img/3d/{{ $area['imagen'] }}.webp" alt="" loading="lazy" data-girar>
-                        </div>
+                {{-- Cabecera del área: nombre en grande, acento y cuántos servicios incluye --}}
+                <div class="grid items-end gap-6 md:grid-cols-12">
+                    <div class="min-w-0 md:col-span-7">
+                        <p class="font-titulo text-[min(15vw,7rem)] leading-[.85] font-black whitespace-nowrap uppercase [font-stretch:62%]" data-area-nombre>{{ $area['nombre'] }}</p>
+                        <p class="altez-acento mt-2 text-[clamp(1.75rem,3vw,2.75rem)] text-cereza">{{ $area['acento'] }}</p>
+                    </div>
+                    <div class="md:col-span-4 md:col-start-9">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-negro px-3.5 py-2 text-xs font-bold tracking-[.1em] text-crema uppercase">{{ count($area['servicios']) }} servicios</span>
+                        <p class="mt-4 opacity-80">{{ $area['texto'] }}</p>
                     </div>
                 </div>
 
-                {{-- Índice de servicios del área --}}
-                <ol class="md:col-span-7 md:col-start-6">
+                {{-- Tarjetas: cada servicio con su color, su pieza 3D y lo que hace. La primera va destacada. --}}
+                <div class="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-3">
                     @foreach ($area['servicios'] as $s)
-                        @php $t = config("altez.temas.{$s['tema']}"); @endphp
-                        <li class="border-b border-negro/10 first:border-t" data-fila>
-                            <a href="{{ route('servicio', $s['slug']) }}" class="group relative flex items-center gap-5 px-4 py-5 md:gap-8 md:px-6 md:py-7">
-                                {{-- Fondo al pasar el mouse: tarjeta redondeada separada de las líneas y con aire por dentro --}}
-                                <span class="absolute inset-x-0 inset-y-2 scale-[.97] rounded-[20px] bg-crema-luz opacity-0 shadow-[0_12px_30px_rgb(27_27_31/.06)] transition duration-500 ease-altez group-hover:scale-100 group-hover:opacity-100" aria-hidden="true"></span>
-                                <span class="relative flex-1 text-2xl font-bold tracking-tight transition duration-300 ease-altez group-hover:translate-x-2 group-hover:text-cereza md:text-3xl lg:text-4xl">{{ $s['nombre'] }}</span>
-                                <span class="{{ $t['fondo'] }} relative grid size-14 shrink-0 scale-50 place-items-center overflow-hidden rounded-[12px] opacity-0 transition duration-500 ease-altez group-hover:scale-100 group-hover:rotate-[-6deg] group-hover:opacity-100 max-md:hidden md:size-20">
-                                    <img class="h-4/5 w-auto object-contain" src="/img/3d/{{ $s['imagen'] }}.webp" alt="" loading="lazy">
-                                </span>
-                                <span class="relative text-2xl text-naranja transition duration-300 ease-altez group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span>
-                            </a>
-                        </li>
+                        @php $t = config("altez.temas.{$s['tema']}"); $grande = $loop->first; @endphp
+                        <a href="{{ route('servicio', $s['slug']) }}"
+                           class="{{ $t['fondo'] }} {{ $t['texto'] }} group relative isolate flex min-h-[360px] flex-col overflow-hidden rounded-m p-6 shadow-[0_20px_50px_rgb(27_27_31/.10)] transition-[translate,box-shadow] duration-500 ease-altez hover:-translate-y-1.5 hover:shadow-[0_30px_70px_rgb(27_27_31/.18)] md:p-8 {{ $grande ? 'sm:col-span-2 lg:min-h-[400px]' : '' }}"
+                           data-tarjeta>
+                            {{-- La pieza 3D va entera dentro de la tarjeta: arriba a la derecha (o a la derecha en la destacada) y nunca pisa el texto --}}
+                            <img class="pointer-events-none absolute -z-10 sombra-3d transition-transform duration-700 ease-altez group-hover:scale-110 group-hover:-rotate-6 top-6 right-6 h-36 w-auto max-w-[55%] object-contain md:h-40 {{ $grande ? 'sm:top-1/2 sm:right-10 sm:h-auto md:h-auto sm:w-[36%] sm:max-w-none sm:-translate-y-1/2' : '' }}"
+                                 src="/img/3d/{{ $s['imagen'] }}.webp" alt="" loading="lazy">
+
+                            <div class="mt-auto pt-40 md:pt-44 {{ $grande ? 'sm:max-w-[58%] sm:pt-0 md:pt-0' : '' }}">
+                                <h3 class="font-bold tracking-tight {{ $grande ? 'text-3xl md:text-5xl' : 'text-2xl md:text-[28px]' }} leading-[1.05]">{{ $s['nombre'] }}</h3>
+                                <p class="altez-acento mt-1.5 {{ $t['acento'] }} {{ $grande ? 'text-[26px] md:text-[34px]' : 'text-[22px]' }}">{{ $s['lema'] }}</p>
+                                <p class="mt-4 text-[15px] leading-snug opacity-80 {{ $grande ? 'md:text-base' : '' }}">{{ $s['resumen'] }}</p>
+                            </div>
+                        </a>
                     @endforeach
-                </ol>
+                </div>
             </div>
         @endforeach
     </div>
@@ -198,8 +199,21 @@
 
 {{-- ============ PLANES · banda aqua ============ --}}
 <section id="planes" class="relative scroll-mt-16 overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,var(--color-aqua-luz),var(--color-aqua)_45%,var(--color-aqua-sombra)_130%)] seccion">
-    <img class="icono3d top-16 left-[6%] w-16 -rotate-12 md:w-28" src="/img/3d/el-estrella.webp" alt="" loading="lazy" data-velocidad="0.6">
-    <img class="icono3d top-14 right-[5%] w-24 rotate-[10deg] blur-[5px] md:w-36" src="/img/3d/el-burbuja-crema.webp" alt="" loading="lazy" data-velocidad="0.9">
+    {{-- Piezas 3D alrededor de los planes: grandes, nítidas y con paralaje suave para que no se salgan de la banda.
+         Las de los costados solo en pantallas anchas, donde hay aire a los lados de las tarjetas. --}}
+    @php
+        $piezasPlanes = [
+            ['imagen' => 'el-estrella', 'clases' => 'top-24 left-[4%] w-20 -rotate-12 md:top-28 md:w-40', 'velocidad' => 0.25],
+            ['imagen' => 'el-burbuja-crema', 'clases' => 'top-20 right-[4%] w-24 rotate-[10deg] md:top-24 md:w-44', 'velocidad' => 0.3],
+            ['imagen' => 'icono-megafono', 'clases' => 'top-[36%] left-[1%] w-52 -rotate-[10deg] max-xl:hidden', 'velocidad' => 0.4],
+            ['imagen' => 'el-corazon', 'clases' => 'top-[40%] right-[2%] w-40 rotate-[12deg] max-xl:hidden', 'velocidad' => 0.45],
+            ['imagen' => 'el-chispas', 'clases' => 'bottom-[18%] left-[5%] w-28 max-xl:hidden', 'velocidad' => 0.2],
+            ['imagen' => 'el-like', 'clases' => 'bottom-[14%] right-[5%] w-36 -rotate-[8deg] max-xl:hidden', 'velocidad' => 0.3],
+        ];
+    @endphp
+    @foreach ($piezasPlanes as $pieza)
+        <img class="icono3d {{ $pieza['clases'] }} {{ $loop->even ? 'flota' : 'flota-lenta' }} drop-shadow-[0_24px_30px_rgb(27_27_31/.28)]" src="/img/3d/{{ $pieza['imagen'] }}.webp" alt="" loading="lazy" data-velocidad="{{ $pieza['velocidad'] }}">
+    @endforeach
 
     <div class="contenedor relative z-10">
         <div class="mx-auto mb-14 max-w-3xl text-center">
