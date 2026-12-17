@@ -36,6 +36,14 @@
         </div>
     </div>
 
+    {{-- Socio tecnológico: logo de DyTy en su versión para fondos oscuros --}}
+    <div class="contenedor flex flex-wrap items-center gap-4 border-t border-crema/[.12] py-6">
+        <span class="altez-etiqueta opacity-50">Socio tecnológico</span>
+        <a class="inline-flex items-center transition hover:-translate-y-0.5 hover:opacity-80" href="https://dyty.dev" target="_blank" rel="noopener" aria-label="DyTy, socio tecnológico">
+            <img src="/img/logo/dyty-logotipo-oscuro.png" alt="DyTy" width="64" height="24" class="h-6 w-auto" loading="lazy">
+        </a>
+    </div>
+
     <div class="contenedor flex flex-wrap justify-between gap-2 border-t border-crema/[.12] py-6 text-[13px] opacity-50">
         <span>© {{ date('Y') }} ALTEZ · Agencia de marketing digital</span>
         <span>{{ config('altez.mostrar_precios') ? 'Precios en bolivianos' : 'La Paz · Santa Cruz' }}</span>

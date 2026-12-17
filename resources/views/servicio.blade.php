@@ -69,6 +69,7 @@
                 </div>
             </li>
         @endforeach
+    </ol>
 </section>
 
 {{-- ============ MÁS DEL ÁREA + SIGUIENTE ============ --}}

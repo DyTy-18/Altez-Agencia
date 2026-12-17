@@ -28,7 +28,6 @@
                 <a class="altez-boton altez-boton--principal max-sm:w-full max-sm:justify-center" href="#diagnostico" data-iman>Pide tu mini diagnóstico gratis</a>
                 <a class="altez-boton altez-boton--secundario max-sm:w-full max-sm:justify-center" href="#planes" data-iman>Ver planes</a>
             </div>
-            <p class="mt-5 text-sm"><span class="font-semibold">📍 Atendemos La Paz y Santa Cruz</span> <span class="opacity-65">· Te respondemos por WhatsApp · 76706369</span></p>
         </div>
 
         {{-- Escena: anillos, halo aqua, palabra en contorno, lazo, íconos y avisos --}}
@@ -88,13 +87,13 @@
                     @foreach ($area['servicios'] as $s)
                         @php $t = config("altez.temas.{$s['tema']}"); $grande = $loop->first; @endphp
                         <a href="{{ route('servicio', $s['slug']) }}"
-                           class="{{ $t['fondo'] }} {{ $t['texto'] }} group relative isolate flex min-h-[360px] flex-col overflow-hidden rounded-m p-6 shadow-[0_20px_50px_rgb(27_27_31/.10)] transition-[translate,box-shadow] duration-500 ease-altez hover:-translate-y-1.5 hover:shadow-[0_30px_70px_rgb(27_27_31/.18)] md:p-8 {{ $grande ? 'sm:col-span-2 lg:min-h-[400px]' : '' }}"
+                           class="{{ $t['fondo'] }} {{ $t['texto'] }} group relative isolate flex min-h-[360px] flex-col overflow-hidden rounded-m p-6 shadow-[0_20px_50px_rgb(27_27_31/.10)] transition-[translate,box-shadow] duration-500 ease-altez hover:-translate-y-1.5 hover:shadow-[0_30px_70px_rgb(27_27_31/.18)] md:p-8 {{ $grande ? 'sm:col-span-2' : '' }}"
                            data-tarjeta>
-                            {{-- La pieza 3D va entera dentro de la tarjeta: arriba a la derecha (o a la derecha en la destacada) y nunca pisa el texto --}}
-                            <img class="pointer-events-none absolute -z-10 sombra-3d transition-transform duration-700 ease-altez group-hover:scale-110 group-hover:-rotate-6 top-6 right-6 h-36 w-auto max-w-[55%] object-contain md:h-40 {{ $grande ? 'sm:top-1/2 sm:right-10 sm:h-auto md:h-auto sm:w-[36%] sm:max-w-none sm:-translate-y-1/2' : '' }}"
+                            {{-- La pieza 3D va entera dentro de la tarjeta: arriba al centro (o centrada en la mitad derecha en la destacada) y nunca pisa el texto --}}
+                            <img class="pointer-events-none absolute -z-10 sombra-3d transition-transform duration-700 ease-altez group-hover:scale-110 group-hover:-rotate-6 top-6 left-1/2 -translate-x-1/2 h-36 w-auto max-w-[55%] object-contain md:h-40 {{ $grande ? 'sm:top-1/2 sm:left-[79%] sm:h-auto md:h-auto sm:w-[34%] sm:max-w-none sm:-translate-y-1/2' : '' }}"
                                  src="/img/3d/{{ $s['imagen'] }}.webp" alt="" loading="lazy">
 
-                            <div class="mt-auto pt-40 md:pt-44 {{ $grande ? 'sm:max-w-[58%] sm:pt-0 md:pt-0' : '' }}">
+                            <div class="mt-auto pt-40 md:pt-44 {{ $grande ? 'sm:my-auto sm:max-w-[58%] sm:pt-0 md:pt-0' : '' }}">
                                 <h3 class="font-bold tracking-tight {{ $grande ? 'text-3xl md:text-5xl' : 'text-2xl md:text-[28px]' }} leading-[1.05]">{{ $s['nombre'] }}</h3>
                                 <p class="altez-acento mt-1.5 {{ $t['acento'] }} {{ $grande ? 'text-[26px] md:text-[34px]' : 'text-[22px]' }}">{{ $s['lema'] }}</p>
                                 <p class="mt-4 text-[15px] leading-snug opacity-80 {{ $grande ? 'md:text-base' : '' }}">{{ $s['resumen'] }}</p>
@@ -109,11 +108,6 @@
 
 {{-- ============ CÓMO TRABAJAMOS · escenario fijo: los cuatro pasos se arman uno tras otro al bajar ============ --}}
 <section id="como-trabajamos" class="scroll-mt-20 border-t border-negro/10 pt-[var(--altez-seccion)]">
-    <div class="contenedor">
-        <span class="altez-etiqueta opacity-60">Cómo trabajamos</span>
-        <h2 class="altez-h2 revelar mt-4">Un mes con ALTEZ<span class="altez-acento text-cereza">en cuatro pasos.</span></h2>
-    </div>
-
     {{-- En escritorio el JS lo fija (clase .escenario-activo); en móvil o sin movimiento los pasos van uno debajo de otro --}}
     <div class="escenario" data-escenario>
         <div class="contenedor escenario__marco">
@@ -121,10 +115,7 @@
                 @foreach (config('altez.pasos') as $paso)
                     <article class="grid items-center gap-8 py-12 md:grid-cols-12 md:gap-6 md:py-16" data-paso>
                         <div class="min-w-0 md:col-span-5" data-paso-texto>
-                            <span class="inline-flex items-center gap-2.5 rounded-full bg-crema-luz py-2 pr-3.5 pl-2 text-[13px] font-bold tracking-[.1em] uppercase shadow-[0_4px_14px_rgb(27_27_31/.06)]">
-                                <b class="grid size-[26px] place-items-center rounded-full bg-negro text-xs tracking-normal text-crema">0{{ $loop->iteration }}</b>{{ $paso['nombre'] }}
-                            </span>
-                            <h3 class="altez-h2 mt-6">{{ $paso['titulo'] }}<span class="altez-acento text-cereza">{{ $paso['acento'] }}</span></h3>
+                            <h3 class="altez-h2">{{ $paso['titulo'] }}<span class="altez-acento text-cereza">{{ $paso['acento'] }}</span></h3>
                             <p class="altez-texto mt-5">{{ $paso['texto'] }}</p>
                             <ul class="lista-check mt-6 text-base">
                                 @foreach ($paso['lista'] as $item)

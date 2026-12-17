@@ -71,7 +71,7 @@ return [
         ['nombre' => 'Impulso', 'para' => 'Para empezar a publicar con contenido propio.', 'precio' => 'Bs 1.990', 'resumen' => '6 videos al mes', 'destacado' => false,
             'incluye' => ['6 videos de 15 a 30 s', '1 sesión de grabación', 'Estrategia mensual y guiones', 'Publicación en TikTok e Instagram', '2 artes gráficos', 'Reporte mensual']],
         ['nombre' => 'Crecimiento', 'para' => 'Para crecer más rápido, con anuncios.', 'precio' => 'Bs 3.490', 'resumen' => '10 videos al mes', 'destacado' => true,
-            'incluye' => ['10 videos de 15 a 30 s', '2 sesiones de grabación', '1 modelo al mes', 'TikTok, Instagram y Facebook', '4 artes gráficos', 'Atención de comentarios y mensajes', '1 campaña en Meta Ads', 'Reporte y reunión mensual']],
+            'incluye' => ['10 videos de 15 a 30 s', '2 sesiones de grabación','TikTok, Instagram y Facebook', '4 artes gráficos', 'Atención de comentarios y mensajes', '1 campaña en Meta Ads', 'Reporte y reunión mensual']],
         ['nombre' => 'Ventas', 'para' => 'Para vender directo por redes.', 'precio' => 'Bs 5.490', 'resumen' => '12 videos al mes', 'destacado' => false,
             'incluye' => ['Todo lo de Crecimiento', '12 videos de 15 a 30 s', '1 modelo por sesión', '6 artes gráficos', 'Hasta 3 campañas en Meta y TikTok Ads', '15 fotos de producto editadas', 'Reporte cada 15 días']],
     ],
