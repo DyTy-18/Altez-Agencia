@@ -25,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
             'whatsapp' => config('altez.whatsapp'),
             'instagram' => config('altez.instagram'),
             'linkedin' => config('altez.linkedin'),
+            'facebook' => config('altez.facebook'),
             // Enlace de WhatsApp con mensaje: cada botón lleva el suyo, como en la maqueta del kit
             'wa' => fn (string $mensaje) => config('altez.whatsapp').'?text='.rawurlencode($mensaje),
         ]);

@@ -21,6 +21,7 @@
                 <p class="altez-etiqueta mb-4 opacity-50">Redes</p>
                 <ul class="navegacion space-y-2.5">
                     <li><a class="transition hover:text-aqua" href="{{ $instagram }}" target="_blank" rel="noopener">Instagram @altez.agencia</a></li>
+                    <li><a class="transition hover:text-aqua" href="{{ $facebook }}" target="_blank" rel="noopener">Facebook · ALTEZ Agencia</a></li>
                     <li><a class="transition hover:text-aqua" href="{{ $linkedin }}" target="_blank" rel="noopener">LinkedIn · ALTEZ</a></li>
                 </ul>
             </div>

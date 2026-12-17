@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('head')
+    @include('partials.schema')
+@endpush
+
 @section('contenido')
 
 {{-- ============ PORTADA · titular + escena del kit (halo aqua, íconos 3D, lazo y avisos) ============ --}}
@@ -22,6 +26,7 @@
             <span class="altez-etiqueta block">Agencia de marketing digital · Bolivia</span>
             <h1 class="altez-h1 altez-display mt-5">
                 <span class="block">Tus redes,</span><span class="altez-acento text-cereza">en orden.</span>
+                <span class="sr-only">Agencia de marketing digital en La Paz y Santa Cruz, Bolivia</span>
             </h1>
             <p class="altez-entradilla mt-6">Planificamos, grabamos, publicamos y medimos tu contenido cada mes, con un objetivo claro: que más clientes te escriban por WhatsApp.</p>
             <div class="mt-8 flex flex-wrap gap-3">
@@ -240,7 +245,9 @@
             @endforeach
         </div>
 
-        <div class="mt-11 flex flex-wrap justify-center gap-x-3.5 gap-y-2.5 text-center text-sm font-medium max-md:flex-col">
+        <p class="mx-auto mt-11 max-w-2xl text-center text-[15px] leading-snug opacity-80">Las personas que salen en los videos las pone tu negocio: tu equipo, tú o tus clientes. Nosotros los dirigimos en la grabación.</p>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-x-3.5 gap-y-2.5 text-center text-sm font-medium max-md:flex-col">
             <span class="rounded-full bg-crema-luz/55 px-4 py-2.5">10 % menos con contrato de 3 meses</span>
             <span class="rounded-full bg-crema-luz/55 px-4 py-2.5">El presupuesto de anuncios se paga aparte a Meta o TikTok (recomendado desde Bs 300/mes)</span>
         </div>
